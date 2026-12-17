@@ -1,7 +1,11 @@
 import { jsPDF } from 'jspdf';
 import { ASPECT_DEFINITIONS, CATATAN_LIST } from '../data/nominatifPolsek';
 import type { BlangkoFormData } from '../types/assessment';
-import { resolveImageForPdf, type ResolvedSignatureImage } from './defaultPejabatSignature';
+import {
+  DEFAULT_PEJABAT_SIGNATURE_URL,
+  resolveImageForPdf,
+  type ResolvedSignatureImage,
+} from './defaultPejabatSignature';
 import { calculateTotalScore, clampAspectScore, numberToIndonesianWords } from './terbilang';
 
 export function buildPdfFilename(form: BlangkoFormData): string {
@@ -12,7 +16,7 @@ export function buildPdfFilename(form: BlangkoFormData): string {
 export async function generateBlangkoPdf(form: BlangkoFormData): Promise<{ filename: string }> {
   const [anggotaSigImg, pejabatSigImg] = await Promise.all([
     resolveImageForPdf(form.anggotaSignatureDataUrl),
-    resolveImageForPdf(form.pejabatSignatureDataUrl),
+    resolveImageForPdf(form.pejabatSignatureDataUrl || DEFAULT_PEJABAT_SIGNATURE_URL),
   ]);
 
   const doc = new jsPDF({

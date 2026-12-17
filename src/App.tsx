@@ -50,7 +50,7 @@ function createInitialFormState(): BlangkoFormData {
 }
 
 type ActiveTab = 'formulir' | 'nominatif';
-type SignModalMode = null | 'anggota_pdf' | 'anggota_only' | 'pejabat_only';
+type SignModalMode = null | 'anggota_pdf' | 'anggota_only';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('formulir');
@@ -153,12 +153,6 @@ export default function App() {
 
     if (signModalMode === 'anggota_only') {
       setForm((prev) => ({ ...prev, anggotaSignatureDataUrl: dataUrl }));
-      setSignModalMode(null);
-      return;
-    }
-
-    if (signModalMode === 'pejabat_only') {
-      setForm((prev) => ({ ...prev, pejabatSignatureDataUrl: dataUrl }));
       setSignModalMode(null);
     }
   };
@@ -370,7 +364,6 @@ export default function App() {
                   }
                   setSignModalMode('anggota_only');
                 }}
-                onRequestPejabatSign={() => setSignModalMode('pejabat_only')}
               />
             </div>
           </div>
@@ -380,26 +373,10 @@ export default function App() {
       {/* Signature Modal */}
       <SignatureModal
         isOpen={signModalMode !== null}
-        targetTitle={
-          signModalMode === 'pejabat_only'
-            ? 'Pembubuhan Tanda Tangan Pejabat Penilai'
-            : 'Pembubuhan Tanda Tangan Anggota yang Dinilai'
-        }
-        signerName={
-          signModalMode === 'pejabat_only'
-            ? form.pejabat.nama
-            : form.anggota.nama || 'Anggota yang Dinilai'
-        }
-        signerSub={
-          signModalMode === 'pejabat_only'
-            ? `${form.pejabat.pangkat} NRP ${form.pejabat.nrp}`
-            : `${form.anggota.pangkat || '-'} ${anggotaIdLabel} ${form.anggota.nrp || '-'}`
-        }
-        existingSignature={
-          signModalMode === 'pejabat_only'
-            ? form.pejabatSignatureDataUrl
-            : form.anggotaSignatureDataUrl
-        }
+        targetTitle="Pembubuhan Tanda Tangan Anggota yang Dinilai"
+        signerName={form.anggota.nama || 'Anggota yang Dinilai'}
+        signerSub={`${form.anggota.pangkat || '-'} ${anggotaIdLabel} ${form.anggota.nrp || '-'}`}
+        existingSignature={form.anggotaSignatureDataUrl}
         submitLabel={
           signModalMode === 'anggota_pdf'
             ? 'Terapkan TTD & Simpan PDF'

@@ -7,13 +7,11 @@ import { calculateTotalScore, clampAspectScore, numberToIndonesianWords } from '
 interface BlangkoDocumentProps {
   form: BlangkoFormData;
   onRequestAnggotaSign: () => void;
-  onRequestPejabatSign: () => void;
 }
 
 export const BlangkoDocument: React.FC<BlangkoDocumentProps> = ({
   form,
   onRequestAnggotaSign,
-  onRequestPejabatSign,
 }) => {
   const totalScore = calculateTotalScore(form.scores);
   const terbilang = numberToIndonesianWords(totalScore);
@@ -208,35 +206,10 @@ export const BlangkoDocument: React.FC<BlangkoDocumentProps> = ({
             </p>
           </div>
 
-          {/* Right: PEJABAT PENILAI/ATASAN LANGSUNG */}
+          {/* Right: PEJABAT PENILAI/ATASAN LANGSUNG (TTD disembunyikan di tampilan web, tetap ada saat unduh PDF) */}
           <div className="relative flex flex-col items-center">
             <p className="relative z-0">PEJABAT PENILAI/ATASAN LANGSUNG</p>
-            <div className="relative my-1 flex h-16 w-full items-center justify-center">
-              {form.pejabatSignatureDataUrl ? (
-                <button
-                  type="button"
-                  onClick={onRequestPejabatSign}
-                  title="Klik untuk mengubah tanda tangan pejabat penilai"
-                  className="absolute -top-7 -bottom-9 left-1/2 z-10 flex w-64 -translate-x-1/2 items-center justify-center rounded border border-transparent transition-colors hover:border-slate-300/70"
-                >
-                  <img
-                    src={form.pejabatSignatureDataUrl}
-                    alt="Tanda tangan pejabat penilai"
-                    data-testid="pejabat-signature-img"
-                    className="pointer-events-none h-full w-full object-contain mix-blend-multiply"
-                  />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={onRequestPejabatSign}
-                  className="no-print relative z-10 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-200 px-3 py-2 text-xs text-slate-400 transition-colors hover:border-slate-300 hover:text-slate-600"
-                >
-                  <PenLine className="h-3.5 w-3.5" />
-                  Opsional: TTD Pejabat
-                </button>
-              )}
-            </div>
+            <div className="relative my-1 flex h-16 w-full items-center justify-center" aria-hidden="true" />
             <p data-testid="doc-pejabat-sig-nama" className="relative z-0 font-normal underline underline-offset-4">{form.pejabat.nama}</p>
             <p className="relative z-0 mt-0.5">
               {form.pejabat.pangkat} NRP {form.pejabat.nrp}
