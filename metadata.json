@@ -1,0 +1,6 @@
+{
+  "name": "Blangko Penilaian Rohani Satker",
+  "description": "Aplikasi pengisian otomatis Blangko Penilaian Rohani Satker Polsek Semarang Selatan berbasis data nominatif NRP dengan pembubuhan tanda tangan digital dan ekspor PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
